@@ -1,0 +1,18 @@
+name: Documentation or File Issue
+description: Report an issue with a DESIGN.md file.
+title: "[Issue]: "
+labels: ["documentation"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Explain the issue.
+    validations:
+      required: true
+  - type: input
+    id: filename
+    attributes:
+      label: Affected filename
+    validations:
+      required: false

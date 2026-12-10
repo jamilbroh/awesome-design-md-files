@@ -1,0 +1,22 @@
+name: Markdown Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check Markdown files
+        run: |
+          find . -name '*.md' -not -path './.git/*' -print0 |
+          xargs -0 -r -n1 sh -c 'test -s "$0"'
